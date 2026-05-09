@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한식당 · Reservas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="korean-bg"></div>
+
+    <div class="container">
+        <header>
+            <h1>restaurante coreano tuti</h1>
+            <p class="lead">Reserva desde la tarjeta o desde el formulario</p>
+        </header>
+
+        <main class="main">
+            <section class="panel">
+                <h2>Nueva reserva</h2>
+                <form id="formreservation">
+                    <label>Nombre
+                        <input id="name" type="text" placeholder="Ej: Juan Pérez" required>
+                    </label>
+                    <label>Contacto (tel o e-mail)
+                        <input id="contact" type="text" placeholder="Ej: 3003450931">
+                    </label>
+                    <label>Fecha y hora
+                        <input id="datetime" type="datetime-local" required>
+                    </label>
+                    <label>Mesa (número)
+                        <input id="table" type="number" min="1" max="12" value="1" required>
+                    </label>
+                    <div class="actions">
+                        <button type="submit" class="btn">Guardar reserva</button>
+                        <button id="clearBtn" type="button" class="btn outline">Limpiar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Mesas</h2>
+                <div id="tables" class="tables"></div>
+            </section>
+
+            <section class="panel wide">
+                <h2>Reporte de reservas</h2>
+                <div class="report-controls">
+                    <label>Desde
+                        <input id="fromDate" type="date">
+                    </label>
+                    <label>Hasta
+                        <input id="toDate" type="date">
+                    </label>
+                    <button id="btnShowReport" class="btn">Mostrar reporte</button>
+                    <button id="btnPreviewCsv" class="btn outline">Previsualizar CSV</button>
+                    <button id="btnExportCsv" class="btn primary">Exportar CSV</button>
+                </div>
+
+                <div id="reportArea" class="reportArea"></div>
+
+                <div id="csvPreview" class="csvPreview hidden">
+                    <div class="csv-grid">
+                        <div class="csv-list">
+                            <h3>Reservas (vista rápida)</h3>
+                            <div id="csvList"></div>
+                        </div>
+                        <div class="csv-text">
+                            <h3>CSV Preview</h3>
+                            <pre id="csvText"></pre>
+                            <div class="actions">
+                                <button id="btnDownloadFromPreview" class="btn primary">Descargar CSV</button>
+                                <button id="btnClosePreview" class="btn outline">Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <small>Proyecto educativo · 한식당</small>
+        </footer>
+    </div>
+
+    <!-- script principal PRIMERO -->
+    <script src="script.js"></script>
+
+    <!-- símbolos decorativos DESPUÉS, cuando el div ya existe -->
+    <script>
+        (function() {
+            var chars = [
+                '한','식','당','불','고','기','비','빔','밥','갈','비','김',
+                '치','삼','겹','살','냉','면','막','걸','리','소','주','잡',
+                '채','떡','볶','이','탕','전','순','두','부','예','약','환',
+                '영','정','식','구','이','파','전','국','밥','죽','탕','면'
+            ];
+
+            var bg = document.getElementById('korean-bg');
+            if (!bg) return;
+
+            for (var i = 0; i < 80; i++) {
+                var span = document.createElement('span');
+                span.textContent = chars[Math.floor(Math.random() * chars.length)];
+
+                var size    = Math.random() * 40 + 22;
+                var opacity = (Math.random() * 0.18 + 0.08).toFixed(2);
+                var rotate  = Math.random() * 70 - 35;
+                var top     = Math.random() * 100;
+                var left    = Math.random() * 100;
+
+                span.style.position   = 'absolute';
+                span.style.top        = top + '%';
+                span.style.left       = left + '%';
+                span.style.fontSize   = size + 'px';
+                span.style.fontFamily = "'Noto Serif KR', serif";
+                span.style.color      = 'rgba(200, 135, 58, ' + opacity + ')';
+                span.style.transform  = 'rotate(' + rotate + 'deg)';
+                span.style.pointerEvents = 'none';
+                span.style.userSelect = 'none';
+                span.style.lineHeight = '1';
+
+                bg.appendChild(span);
+            }
+        })();
+    </script>
+
+</body>
+</html>
